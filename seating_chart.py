@@ -20,7 +20,40 @@ class Position:
         return self.row >= self.count - 2
 
 
-def generate(students_original, constraints, rows):
+def place_with_backtracking(result, positions, items, constraints, idx=0):
+    if idx == len(items):
+        return True
+
+    student = items[idx]
+    valid_positions = [
+        p
+        for row in positions
+        for p in row
+        if result[p.row][p.col] is None and constraints[student](p)
+    ]
+    random.shuffle(valid_positions)
+
+    for p in valid_positions:
+        result[p.row][p.col] = student
+        if place_with_backtracking(result, positions, items, constraints, idx + 1):
+            return True
+        result[p.row][p.col] = None
+
+    return False
+
+
+def order_by_difficulty(items, positions, constraints):
+    scored = []
+    for s in items:
+        count = sum(constraints[s](p) for row in positions for p in row)
+        scored.append((count, s))
+    scored.sort(key=lambda x: x[0])
+    return [s for _, s in scored]
+
+
+def generate(students_original, constraints, rows, seed=0):
+    random.seed(seed)
+
     def random_open_position(result, positions):
         open_positions = []
         for row, row_list in enumerate(positions):
@@ -34,32 +67,21 @@ def generate(students_original, constraints, rows):
         [Position(row, col, len(row_list)) for col, _ in enumerate(row_list)]
         for row, row_list in enumerate(result)
     ]
-    student_count = len(students_original)
-    students_clone = [i for i in students_original]
-    for student in constraints:
-        students_clone.remove(student)
-        if student in constraints.keys():
-            tries = 0
-            while True:
-                position = random_open_position(result, positions)
-                if constraints[student](position):
-                    result[position.row][position.col] = student
-                    break
-                tries += 1
-                if tries > student_count:
-                    print(f"Failed to satisfy for {student}")
-                    return None
 
-    for _ in range(len(students_clone)):
-        index = random.randint(0, len(students_clone) - 1)
-        student = students_clone.pop(index)
+    constrained = order_by_difficulty(constraints.keys(), positions, constraints)
+    if not place_with_backtracking(result, positions, constrained, constraints):
+        print("Failed to place constrained students.")
+        return None
+
+    for s in students_original:
+        if s in constraints.keys():
+            continue
         position = random_open_position(result, positions)
-        result[position.row][position.col] = student
+        result[position.row][position.col] = s
     return result
 
 
-def draw_row(row_names_or_none, padding=0):
-    width = 10
+def draw_row(row_names_or_none, width=10, padding=0):
     print(" " * ((width + 1) * padding), end="")
     for i in range(len(row_names_or_none)):
         print(f"+{'-' * width}", end="")

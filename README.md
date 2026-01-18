@@ -1,4 +1,4 @@
-# 🎓 Seating Chart Generator (Python)
+# 🎓 Seating Chart Generator
 
 A lightweight Python utility for generating randomized classroom seating charts while respecting teacher defined placement constraints.
 
@@ -17,7 +17,7 @@ This library is intentionally simple, readable, and easy to adapt for small to m
 No external dependencies required.
 
 ```bash
-git clone https://github.com/yourname/seating-chart
+git clone https://github.com/jeromew21/seating-chart
 cd seating-chart
 ```
 
@@ -97,40 +97,21 @@ Example output:
 +----------+----------+----------+----------+
 ```
 
-## ⚙️ How It Works
-
-1. Constraint bound students are placed first using randomized trial selection.
-2. Each student is assigned to a random open seat that satisfies their rule.
-3. Remaining students are filled randomly.
-4. If a constrained student cannot be placed after multiple attempts, generation fails safely.
-
-This design favors clarity and flexibility over optimal packing or backtracking.
-
-## 📐 Visualization Utility
-
-```python
-draw_row(row, padding=0)
-```
-
-Renders a row as a fixed width ASCII table, useful for console output or quick inspection.
-
 ## 🚧 Limitations
 
 * Not optimized for large classrooms
 * No guarantee of global optimality
 * No conflict resolution between multiple constraints
-* Randomized, so different runs may produce different layouts
-
-These are intentional tradeoffs to keep the code understandable and modifiable.
 
 ## 🛠️ Extending
 
-Common ideas:
+Ideas:
 
 * Add left/right position checks
-* Add adjacency rules (no neighbors)
-* Implement backtracking for hard constraints
+* Add adjacency rules (no neighbors, or distance constraints)
+* Implement backtracking
 * Export to CSV or PDF
+* Support arbitrary layouts (e.g., desk groups)
 
 ## 📄 License
 
