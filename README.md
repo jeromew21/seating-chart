@@ -1,12 +1,8 @@
----
-
 # 🎓 Seating Chart Generator (Python)
 
 A lightweight Python utility for generating randomized classroom seating charts while respecting teacher defined placement constraints.
 
 This library is intentionally simple, readable, and easy to adapt for small to medium sized classes where flexibility matters more than heavy optimization.
-
----
 
 ## ✨ Features
 
@@ -15,8 +11,6 @@ This library is intentionally simple, readable, and easy to adapt for small to m
 * Front, middle, and back row awareness
 * ASCII table visualization of seating layouts
 * Minimal dependencies (standard library only)
-
----
 
 ## 📦 Installation
 
@@ -28,8 +22,6 @@ cd seating-chart
 ```
 
 Or copy the file directly into your project.
-
----
 
 ## 🧠 Core Concepts
 
@@ -59,8 +51,6 @@ These allow you to express rules like:
 lambda pos: pos.IsFront()
 ```
 
----
-
 ## 🪑 Generating a Seating Chart
 
 ```python
@@ -74,8 +64,6 @@ chart = generate(students, constraints, rows)
 | `rows`        | List describing row widths (ex: `[5, 5, 4]`) |
 
 Returns a 2D list of names (or `None` if placement failed).
-
----
 
 ## 📝 Example
 
@@ -109,8 +97,6 @@ Example output:
 +----------+----------+----------+----------+
 ```
 
----
-
 ## ⚙️ How It Works
 
 1. Constraint bound students are placed first using randomized trial selection.
@@ -120,8 +106,6 @@ Example output:
 
 This design favors clarity and flexibility over optimal packing or backtracking.
 
----
-
 ## 📐 Visualization Utility
 
 ```python
@@ -129,8 +113,6 @@ draw_row(row, padding=0)
 ```
 
 Renders a row as a fixed width ASCII table, useful for console output or quick inspection.
-
----
 
 ## 🚧 Limitations
 
@@ -141,8 +123,6 @@ Renders a row as a fixed width ASCII table, useful for console output or quick i
 
 These are intentional tradeoffs to keep the code understandable and modifiable.
 
----
-
 ## 🛠️ Extending
 
 Common ideas:
@@ -152,11 +132,7 @@ Common ideas:
 * Implement backtracking for hard constraints
 * Export to CSV or PDF
 
----
-
 ## 📄 License
 
 MIT License.
 Use freely in classrooms, tools, and educational software.
-
----
